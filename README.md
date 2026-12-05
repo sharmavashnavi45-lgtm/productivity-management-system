@@ -1,106 +1,101 @@
-# 🚀 Productivity Management System
+<div align="center">
 
-> A feature-rich, command-line based Python application designed to help users efficiently manage daily tasks, track productivity metrics, and visualize workflow analytics using Pandas and Matplotlib.
+# ⚡ Productivity Management System
 
----
+**Turn daily chaos into structured, data-driven execution.**  
+*A Python CLI Capstone Project powered by JSON persistence, Pandas analytics, and Matplotlib visualizations.*
 
-## 📋 Table of Contents
-- [About the Project](#-about-the-project)
-- [Key Features](#-key-features)
-- [Tech Stack](#-tech-stack)
-- [Project Structure](#-project-structure)
-- [Prerequisites & Installation](#-prerequisites--installation)
-- [How to Run](#-how-to-run)
-- [Menu Guide](#-menu-guide)
-- [Data Persistence](#-data-persistence)
+![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-Analytics-150458?style=for-the-badge&logo=pandas&logoColor=white)
+![Matplotlib](https://img.shields.io/badge/Matplotlib-Visuals-11557c?style=for-the-badge)
+![Status](https://img.shields.io/badge/Build-Passing-2ea44f?style=for-the-badge)
+
+</div>
 
 ---
 
 ## 🎯 About the Project
-The **Productivity Management System** is built as a Python capstone project to demonstrate core programming logic, data structures, file handling, and external data visualization libraries. It provides a structured, menu-driven interface for complete task lifecycle management.
+
+The **Productivity Management System** bridges daily task execution with personal analytics. It provides a structured, menu-driven command-line interface for complete task lifecycle management while calculating performance metrics and rendering visual charts instantly.
 
 ---
 
-## ✨ Key Features
+## ✨ Core Features & Modules
 
-1. **Add New Task:** Create tasks with custom names, detailed descriptions, categories (*Academic, Personal, Project*), priorities (*High, Medium, Low*), deadlines, and statuses (*Completed, Pending, In Progress*).
-2. **View All Tasks:** Display a formatted list of all active and recorded tasks in the system.
-3. **Update Task:** Modify task statuses or priorities dynamically on the fly.
-4. **Delete Task:** Remove unwanted or completed tasks safely from the record.
-5. **Search Task:** Instantly look up tasks by keyword matching their name or category.
-6. **Productivity Report:** Powered by **Pandas** to calculate total task metrics, completion rates, and category-wise distributions.
-7. **Visual Charts:** Generates clean **Matplotlib** graphs—including a status distribution pie chart and a category breakdown bar chart.
-8. **Exit & Save:** Safely exit the application with automatic local data saving.
-
----
-
-## 🛠️ Tech Stack
-
-* **Language:** Python 3.x 🐍
-* **Data Analysis:** Pandas 🐼
-* **Data Visualization:** Matplotlib 📊
-* **Data Storage:** JSON (JavaScript Object Notation) 🗂️
+| Module | Feature | Description |
+| :--- | :--- | :--- |
+| **Task Engine** | **Full CRUD Operations** | Add, view, update status/priority, and delete tasks with instant disk sync. |
+| **Smart Search** | **Keyword Filtering** | Case-insensitive instant lookup matching task names and categories. |
+| **Storage Layer** | **JSON Persistence** | Auto-creates and safely loads `tasks.json` with corrupt-file error handling. |
+| **Analytics** | **Pandas Report** | Computes total tasks, completion rates (`%`), and category-wise distributions. |
+| **Visualizer** | **Matplotlib Dashboard** | Renders visual status distribution (Pie chart) and category breakdown (Bar chart). |
 
 ---
 
-## 📂 Project Structure
+## 💡 Detailed Menu Guide
+
+| Option | Menu Action | Description & Usage |
+| :---: | :--- | :--- |
+| **1** | **Add New Task** | Enter task name, description, category (*Academic, Personal, Project*), priority (*High, Medium, Low*), deadline, and status. |
+| **2** | **View All Tasks** | Display a beautifully formatted list of all saved tasks in the system. |
+| **3** | **Update Task** | Select a task number to dynamically update its status or priority on the fly. |
+| **4** | **Delete Task** | Remove unwanted or completed tasks safely from your task record. |
+| **5** | **Search Task** | Instantly search and filter tasks by typing their name or category keyword. |
+| **6** | **View Productivity Report** | Analyze your overall workflow trends, task counts, and completion percentage via Pandas. |
+| **7** | **Generate Charts** | Open clean Matplotlib visual graphs for status distribution and category breakdown. |
+| **8** | **Exit** | Safely close the application with automatic local data saving. |
+
+---
+
+## 🏗️ System Architecture & Workflow
+
+1. **Startup (`load_tasks`)** → Checks for `tasks.json` and loads existing records into memory.
+2. **Interactive Loop (`main`)** → Routes user choices (`1–8`) with input validation so invalid keys never crash the app.
+3. **Auto-Save (`save_tasks`)** → Every add, update, or delete immediately writes formatted JSON (`indent=4`) to disk.
+4. **Data Pipeline (`Pandas` + `Matplotlib`)** → Converts raw task dictionaries into a DataFrame on demand for statistical summaries and visual plots.
+
+---
+
+## 📂 Repository Layout
 
 ```text
 productivity-management-system/
-│
-├── main.py              # Main application script with menu logic & core functions
-├── requirements.txt     # External dependencies list (pandas, matplotlib)
-├── .gitignore           # Git ignore file for cache and local database
-├── tasks.json           # Local database file (auto-generated on first task creation)
+├── main.py              # Core CLI engine, CRUD logic, Pandas & Matplotlib modules
+├── requirements.txt     # Project dependencies (pandas, matplotlib)
+├── .gitignore           # Excludes __pycache__/ and local tasks.json
+├── tasks.json           # Auto-generated local database (created on first run)
 └── README.md            # Project documentation
 ```
 
 ---
 
-## ⚙️ Prerequisites & Installation
+## ⚡ Quick Start & Installation
 
-Make sure you have **Python** installed on your system. 
+### 1. Clone the Repository
+```bash
+git clone [https://github.com/your-username/productivity-management-system.git](https://github.com/your-username/productivity-management-system.git)
+cd productivity-management-system
+```
 
-1. Clone the repository:
-   ```bash
-   git clone [https://github.com/your-username/productivity-management-system.git](https://github.com/your-username/productivity-management-system.git)
-   cd productivity-management-system
-   ```
+### 2. Install Dependencies
+```bash
+pip install -r requirements.txt
+```
 
-2. Install the required external libraries:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
----
-
-## 🚀 How to Run
-
-Execute the main script from your terminal or command prompt:
-
+### 3. Launch the Application
 ```bash
 python main.py
 ```
 
 ---
 
-## 💡 Menu Guide
-
-| Option | Action | Description |
-| :--- | :--- | :--- |
-| **1** | Add New Task | Enter title, category, priority, deadline, and status. |
-| **2** | View All Tasks | View all currently logged tasks in detail. |
-| **3** | Update Task | Modify status or priority for any specific task number. |
-| **4** | Delete Task | Remove a task permanently from the list. |
-| **5** | Search Task | Find tasks quickly using name or category keywords. |
-| **6** | View Report | Analyze productivity trends and completion rates via Pandas. |
-| **7** | Generate Charts | Open Matplotlib visual graphs for status & categories. |
-| **8** | Exit | Close the application safely. |
+## 🔮 Future Roadmap
+- [ ] Export productivity reports directly to CSV / Excel
+- [ ] Deadline reminder alerts for overdue tasks
+- [ ] Color-coded terminal output using `rich` or `colorama`
 
 ---
 
-## 💾 Data Persistence
-The system uses a local `tasks.json` file to store all task records automatically. Your data remains saved even after closing the program or restarting your terminal.
-
----
-*Developed with ❤️ as a Python Capstone Project.*
+<div align="center">
+  <sub>Built as a Python Capstone Project • Clean Code • Data-Driven Productivity</sub>
+</div>
