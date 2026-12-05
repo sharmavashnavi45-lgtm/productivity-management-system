@@ -3,7 +3,7 @@
 # ⚡ Productivity Management System
 
 **Turn daily chaos into structured, data-driven execution.**  
-*A Python CLI Capstone Project powered by JSON persistence, Pandas analytics, and Matplotlib visualizations.*
+*A Python CLI Capstone Project powered by JSON persistence, Pandas analytics, Matplotlib visual dashboards, and robust exception handling.*
 
 ![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Pandas](https://img.shields.io/badge/Pandas-Analytics-150458?style=for-the-badge&logo=pandas&logoColor=white)
@@ -16,7 +16,7 @@
 
 ## 🎯 About the Project
 
-The **Productivity Management System** bridges daily task execution with personal analytics. It provides a structured, menu-driven command-line interface for complete task lifecycle management while calculating performance metrics and rendering visual charts instantly.
+The **Productivity Management System** bridges daily task execution with personal analytics. It provides a structured, menu-driven command-line interface for complete task lifecycle management while calculating performance metrics, rendering visual charts, and handling runtime exceptions safely.
 
 ---
 
@@ -26,9 +26,27 @@ The **Productivity Management System** bridges daily task execution with persona
 | :--- | :--- | :--- |
 | **Task Engine** | **Full CRUD Operations** | Add, view, update status/priority, and delete tasks with instant disk sync. |
 | **Smart Search** | **Keyword Filtering** | Case-insensitive instant lookup matching task names and categories. |
-| **Storage Layer** | **JSON Persistence** | Auto-creates and safely loads `tasks.json` with corrupt-file error handling. |
+| **Storage Layer** | **JSON Persistence** | Auto-creates and safely loads `tasks.json` with robust file-read error handling. |
 | **Analytics** | **Pandas Report** | Computes total tasks, completion rates (`%`), and category-wise distributions. |
-| **Visualizer** | **Matplotlib Dashboard** | Renders visual status distribution (Pie chart) and category breakdown (Bar chart). |
+| **Visualizer** | **Matplotlib Graphs** | Renders dynamic visual status distribution (Pie chart) and category breakdown (Bar chart). |
+
+---
+
+## 📊 Graphs & Visual Analytics (Option 7)
+
+Powered by **Matplotlib**, the system converts your task dataset into interactive visual charts to help you evaluate your workflow balance at a glance:
+* **Task Status Distribution (Pie Chart):** Visualizes the exact proportion of *Completed*, *Pending*, and *In Progress* tasks using distinct color palettes.
+* **Category Breakdown (Bar Chart):** Plots a clean bar graph comparing task volume across different categories (*Academic*, *Personal*, *Project*).
+* **Graceful Exit:** Closing the chart window instantly restores the main application menu without crashing the session.
+
+---
+
+## 🛡️ Exception Handling & Error Management
+
+To ensure high reliability and prevent sudden application crashes, the system incorporates robust error handling across critical user inputs and file I/O operations:
+* **JSON Corruption Recovery (`json.JSONDecodeError`):** If the `tasks.json` file gets accidentally corrupted or emptied incorrectly, the loader catches the exception, prints a clear warning, and safely initializes an empty list so the app continues running.
+* **Menu Choice Validation:** Non-numeric entries or invalid menu options (`< 1` or `> 8`) are safely intercepted by conditional checks and handled with clean error prompts.
+* **Index & Type Safety (`ValueError`):** Task update and deletion menus catch invalid numbers (e.g., entering text instead of an integer or picking a non-existent task index) and guide the user back gracefully.
 
 ---
 
@@ -49,7 +67,7 @@ The **Productivity Management System** bridges daily task execution with persona
 
 ## 🏗️ System Architecture & Workflow
 
-1. **Startup (`load_tasks`)** → Checks for `tasks.json` and loads existing records into memory.
+1. **Startup (`load_tasks`)** → Checks for `tasks.json`, handles potential read exceptions, and loads existing records into memory.
 2. **Interactive Loop (`main`)** → Routes user choices (`1–8`) with input validation so invalid keys never crash the app.
 3. **Auto-Save (`save_tasks`)** → Every add, update, or delete immediately writes formatted JSON (`indent=4`) to disk.
 4. **Data Pipeline (`Pandas` + `Matplotlib`)** → Converts raw task dictionaries into a DataFrame on demand for statistical summaries and visual plots.
