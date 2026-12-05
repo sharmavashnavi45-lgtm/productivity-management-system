@@ -16,7 +16,7 @@
 
 ## 🎯 About the Project
 
-The **Productivity Management System** bridges daily task execution with personal analytics. It provides a structured, menu-driven command-line interface for complete task lifecycle management while calculating performance metrics, rendering visual charts, and handling runtime exceptions safely.
+The **Productivity Management System** bridges daily task execution with personal analytics. It provides a structured, menu-driven command-line interface for complete task lifecycle management while calculating performance metrics, rendering colorful visual charts, and handling runtime exceptions safely.
 
 ---
 
@@ -28,16 +28,28 @@ The **Productivity Management System** bridges daily task execution with persona
 | **Smart Search** | **Keyword Filtering** | Case-insensitive instant lookup matching task names and categories. |
 | **Storage Layer** | **JSON Persistence** | Auto-creates and safely loads `tasks.json` with robust file-read error handling. |
 | **Analytics** | **Pandas Report** | Computes total tasks, completion rates (`%`), and category-wise distributions. |
-| **Visualizer** | **Matplotlib Graphs** | Renders dynamic visual status distribution (Pie chart) and category breakdown (Bar chart). |
+| **Visualizer** | **Colorful Matplotlib Graphs** | Renders dynamic colorful status distribution (Pie chart) and category breakdown (Bar chart). |
 
 ---
 
 ## 📊 Graphs & Visual Analytics (Option 7)
 
-Powered by **Matplotlib**, the system converts your task dataset into interactive visual charts to help you evaluate your workflow balance at a glance:
-* **Task Status Distribution (Pie Chart):** Visualizes the exact proportion of *Completed*, *Pending*, and *In Progress* tasks using distinct color palettes.
-* **Category Breakdown (Bar Chart):** Plots a clean bar graph comparing task volume across different categories (*Academic*, *Personal*, *Project*).
+Powered by **Matplotlib**, the system converts your task dataset into colorful interactive visual charts to help you evaluate your workflow balance at a glance:
+* **Task Status Distribution (Pie Chart):** Visualizes the exact proportion of *Completed*, *Pending*, and *In Progress* tasks using vibrant color palettes and drop shadows.
+* **Category Breakdown (Bar Chart):** Plots a clean colorful bar graph comparing task volume across different categories (*Academic*, *Personal*, *Project*).
 * **Graceful Exit:** Closing the chart window instantly restores the main application menu without crashing the session.
+
+---
+
+## 🧪 Testing & Exception Handling Summary
+
+| Test ID | Test Case | Input Given | Expected & Observed Outcome | Status |
+| :---: | :--- | :--- | :--- | :---: |
+| **TC-01** | Valid Task Entry | "Python Study", Academic, High, Pending | Saved to `tasks.json` with auto-assigned structure | ✅ Pass |
+| **TC-02** | Invalid Input Type | Text in numeric or choice fields | Caught by validation loops; clean error printed | ✅ Pass |
+| **TC-03** | Boundary Check | Out of range selection or empty fields | Rejected; enforces proper category and priority limits | ✅ Pass |
+| **TC-04** | Invalid Task ID/Index | "xyz" or 999 in Update/Delete | Handled gracefully without crashing session | ✅ Pass |
+| **TC-05** | Invalid Menu Choice | 9 at main menu prompt | Prompts user to enter a valid number from 1 to 8 | ✅ Pass |
 
 ---
 
@@ -60,7 +72,7 @@ To ensure high reliability and prevent sudden application crashes, the system in
 | **4** | **Delete Task** | Remove unwanted or completed tasks safely from your task record. |
 | **5** | **Search Task** | Instantly search and filter tasks by typing their name or category keyword. |
 | **6** | **View Productivity Report** | Analyze your overall workflow trends, task counts, and completion percentage via Pandas. |
-| **7** | **Generate Charts** | Open clean Matplotlib visual graphs for status distribution and category breakdown. |
+| **7** | **Generate Charts** | Open clean colorful Matplotlib visual graphs for status distribution and category breakdown. |
 | **8** | **Exit** | Safely close the application with automatic local data saving. |
 
 ---
@@ -83,37 +95,3 @@ productivity-management-system/
 ├── .gitignore           # Excludes __pycache__/ and local tasks.json
 ├── tasks.json           # Auto-generated local database (created on first run)
 └── README.md            # Project documentation
-```
-
----
-
-## ⚡ Quick Start & Installation
-
-### 1. Clone the Repository
-```bash
-git clone [https://github.com/your-username/productivity-management-system.git](https://github.com/your-username/productivity-management-system.git)
-cd productivity-management-system
-```
-
-### 2. Install Dependencies
-```bash
-pip install -r requirements.txt
-```
-
-### 3. Launch the Application
-```bash
-python main.py
-```
-
----
-
-## 🔮 Future Roadmap
-- [ ] Export productivity reports directly to CSV / Excel
-- [ ] Deadline reminder alerts for overdue tasks
-- [ ] Color-coded terminal output using `rich` or `colorama`
-
----
-
-<div align="center">
-  <sub>Built as a Python Capstone Project • Clean Code • Data-Driven Productivity</sub>
-</div>
