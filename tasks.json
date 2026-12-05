@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Python Capstone Project",
+    "description": "Complete code and README",
+    "category": "Project",
+    "priority": "High",
+    "deadline": "10 Dec",
+    "status": "In Progress"
+  },
+  {
+    "name": "Math Assignment",
+    "description": "Solve calculus problems",
+    "category": "Academic",
+    "priority": "High",
+    "deadline": "6 Dec",
+    "status": "Completed"
+  },
+  {
+    "name": "Gym Workout",
+    "description": "Chest and triceps routine",
+    "category": "Personal",
+    "priority": "Medium",
+    "deadline": "Daily",
+    "status": "Completed"
+  },
+  {
+    "name": "Database Schema Design",
+    "description": "SQL tables setup",
+    "category": "Project",
+    "priority": "Medium",
+    "deadline": "8 Dec",
+    "status": "Pending"
+  },
+  {
+    "name": "Physics Lab Report",
+    "description": "Write down observation tables",
+    "category": "Academic",
+    "priority": "Low",
+    "deadline": "9 Dec",
+    "status": "Pending"
+  }
+]
