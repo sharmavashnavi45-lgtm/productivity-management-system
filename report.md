@@ -20,7 +20,7 @@ Each task is modeled as a Python dictionary stored inside a list and persisted t
 * **`description`**: Optional notes describing the task
 * **`category`**: Academic, Personal, Project, or custom category
 * **`priority`**: High, Medium, or Low
-* **`deadline`**: Target deadline (e.g., `YYYY-MM-DD` or `5 Dec`)
+* **`deadline`**: Target deadline (e.g., `YYYY-MM-DD` or specific date/routine)
 * **`status`**: Pending, In Progress, or Completed
 
 ### Phase 2: Core Functionality & File Storage
@@ -47,15 +47,24 @@ Defensive validation and `try-except` blocks ensure the program never crashes on
 ---
 
 ## 3. Sample Execution Results & Analysis
-Using a sample student dataset of 5 active tasks across Project (3 tasks) and Academic (2 tasks):
-* **Total Tasks:** 5
-* **Completed Tasks:** 2 (Capstone data handling, Capstone web dev)
-* **In Progress Tasks:** 2 (Presentation in communication skills class, Maths worksheet solve)
-* **Pending Tasks:** 1 (Capstone submission Python)
-* **Completion Rate:** 40.0%
-* **Priority Breakdown:** 4 High-priority tasks, 1 Medium-priority task, and 0 Low-priority tasks.
+Using the student dataset of 5 active tasks across Project (2 tasks), Academic (2 tasks), and Personal (1 task):
 
-**Key Insight:** High-priority capstone deliverables accounted for 80% of the workload, with 66.7% of Project tasks completed on schedule while Academic tasks remained in progress—highlighting the need to allocate dedicated study blocks for coursework alongside project work.
+| Task Name | Description | Category | Priority | Deadline | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Python Capstone Project** | Complete code and README | Project | High | 10 Dec | In Progress |
+| **Math Assignment** | Solve calculus problems | Academic | High | 6 Dec | Completed |
+| **Gym Workout** | Chest and triceps routine | Personal | Medium | Daily | Completed |
+| **Database Schema Design** | SQL tables setup | Project | Medium | 8 Dec | Pending |
+| **Physics Lab Report** | Write down observation tables | Academic | Low | 9 Dec | Pending |
+
+* **Total Tasks:** 5
+* **Completed Tasks:** 2 (Math Assignment, Gym Workout)
+* **In Progress Tasks:** 1 (Python Capstone Project)
+* **Pending Tasks:** 2 (Database Schema Design, Physics Lab Report)
+* **Completion Rate:** 40.0%
+* **Priority Breakdown:** 2 High-priority tasks, 2 Medium-priority tasks, and 1 Low-priority task.
+
+**Key Insight:** High-priority workloads span both demanding coding capstones and immediate academic deadlines (like the Math assignment). Maintaining a balanced completion rate across different categories helps manage daily personal routines alongside heavy project milestones.
 
 ---
 
